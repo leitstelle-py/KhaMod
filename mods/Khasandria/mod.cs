@@ -63,7 +63,7 @@ package KhasandriaCompat
       %file.delete();
     }
     function KhasandriaCompat::version() {
-        return "2.0.0";
+        return "2.1.0";
     }
 
     function KhasandriaCompat::Tuning() {
@@ -130,6 +130,12 @@ package KhasandriaCompat
     }
     function KhasandriaCompat::Pins(%this, %resultSet) {
       if(%resultSet.ok()) {
+        // Statues (Jorvik's 15 "Premium Decorations" recipes) need one Health Book (2517), as on the old server.
+        // Before the restore below, so a statue site still waiting for its book keeps its requirement row.
+        dbi.Update("INSERT INTO `recipe_requirement` (`RecipeID`,`MaterialObjectTypeID`,`Quality`,`Influence`,`Quantity`,`IsRegionItemRequired`) SELECT r.`ID`,2517,0,10,1,0 FROM `recipe` r WHERE r.`ResultObjectTypeID` IN (2504,2505,2506,2508,2509,2510,2511,2512,2513,2514,2515,2521,2522,2523,2534) AND NOT EXISTS (SELECT 1 FROM `recipe_requirement` q WHERE q.`RecipeID` = r.`ID` AND q.`MaterialObjectTypeID` = 2517) ORDER BY r.`ID`");
+        // One Wooden Church: keep 2410 (built on this server, recipe in Tuning), hide Jorvik's second model 2529.
+        dbi.Update("DELETE q FROM `recipe_requirement` q JOIN `recipe` r ON r.`ID` = q.`RecipeID` WHERE r.`ResultObjectTypeID` = 2529");
+        dbi.Update("DELETE FROM `recipe` WHERE `ResultObjectTypeID` = 2529");
         // restart guard, second half: runs after every other mod's queued inserts (first-in first-out)
         dbi.Update("CREATE TABLE IF NOT EXISTS `rampart_parked_requirements` LIKE `unmovable_objects_requirements`");
         dbi.Update("INSERT IGNORE INTO `unmovable_objects_requirements` SELECT s.* FROM `rampart_parked_requirements` s JOIN `recipe_requirement` q ON q.ID = s.RecipeRequirementID JOIN `unmovable_objects` u ON u.ID = s.UnmovableObjectID");

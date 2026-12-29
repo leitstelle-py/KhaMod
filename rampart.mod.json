@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "KhaMod",
   "name": "KhaMod",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Eigene Objekte (Fährmann, Holzschuppen) und Einstellungen des Servers [DE] Khasandria, auf den Standard-LiF-x-Mods. Wird als letztes geladen.",
   "authors": [
     "leitstelle-py",
@@ -10,7 +10,7 @@
   ],
   "source": {
     "repo": "leitstelle-py/KhaMod",
-    "commit": "1a4e7b358f1c94f1d0cfc952bc7af4ab00a72feb"
+    "commit": "ae8dc5032bdb1a7331e420e13d89c4ccdd9939c4"
   },
   "baseline": {
     "gameBuild": "sha256:d47ef6156423f1226b6d07a1f31f81d3aa94bc460cc1ac76bcf7d7ef9c305d4a",
